@@ -34,6 +34,8 @@ jobs:
       - name: Run
         env:
           DH_COOKIE: ${{ secrets.DH_COOKIE }}
+          # CI 里没有 config.json，用环境变量把"盯到 epoch 结束"这条保底打开
+          DH_CD_ENABLED: "1"
         run: node claimer.mjs --cron --quiet
 
       # 每日签到 + 宝藏领取。脚本内部按天算一个随机目标时间，没到点就直接退出，
